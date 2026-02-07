@@ -1,0 +1,122 @@
+body {
+    font-family: 'Georgia', serif; /* Измененный шрифт */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(to right, #ffccd9, #ffb3c1); /* Нежный градиент */
+    color: #555;
+    overflow: hidden; /* Чтобы сердечки не выходили за экран */
+    position: relative;
+}
+
+.card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px; /* Более округлые углы */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15); /* Более выраженная тень */
+    text-align: center;
+    max-width: 500px;
+    position: relative;
+    z-index: 10; /* Чтобы быть поверх сердечек */
+}
+
+h1 {
+    color: #e04470; /* Цвет заголовка */
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+#openLetterButton {
+    padding: 12px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    background-color: #e04470; /* Цвет кнопки */
+    color: white;
+    border: none;
+    border-radius: 30px; /* Круглая кнопка */
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 1.5rem;
+    outline: none;
+}
+
+#openLetterButton:hover {
+    background-color: #c73860;
+    transform: scale(1.05); /* Легкий эффект при наведении */
+}
+
+.hidden {
+    display: none;
+}
+
+#surpriseMessage {
+    margin-top: 2rem;
+    animation: fadeIn 1s ease-out forwards; /* Анимация появления */
+}
+
+.valentine-img {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.message-text {
+    font-style: italic;
+    color: #777;
+    font-size: 1.2rem;
+}
+
+/* Анимация сердечек */
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) translateX(0) rotateZ(0deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(100vh) translateX(50px) rotateZ(360deg);
+        opacity: 0.8;
+    }
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #ff8fa3;
+    transform: rotate(-45deg);
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #ff8fa3;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 10px;
+}
+
+/* Анимация появления сообщения */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
